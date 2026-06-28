@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculater</title>
+    <style>
+        *{
+            margin: 0px;
+            padding: 0px;
+        }
+        body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background:#1E1E1E;
+        }
+
+        #mainbody{
+            height: 800px;
+            width: 600px;
+            background:#2C2C2C;
+            border:2px solid #3D3D3D;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        #screen{
+            background:#171717;
+            height: 250px;
+            width: 550px;
+            border:2px solid #444444;
+            border-radius: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #userenter{
+            height: 200px;
+            width: 550px;
+            text-align: end;
+        }
+        #answer{
+            height: 50px;
+            width: 550px;
+            text-align: end;
+            margin-bottom: 20px;
+        }
+
+        #answerline, #userenterline {
+            margin-right: 20px;
+            font-size: 60px;
+            color:#F5F5F5;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        #numbers{
+            height: 450px;
+            width: 550px;
+            display: flex;
+            flex-direction: column;
+        }
+        .rows{
+            padding: 3px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .function{
+            font-size: 25px;
+            border: 2px solid black;
+            border-radius: 25px;
+            margin-left: 2px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            height: 80px;
+            width: 150px;
+            background:#3B3B3B;      
+            color:#FFFFFF;           
+            border:none;
+        }
+
+        .function:hover{
+            background:#4C4C4C;
+        }     
+    </style>
+</head>
+<body>
+    <div id="mainbody">
+        <div id="screen">
+            <div id="userenter"><h1 id="userenterline"></h1></div>
+            <div id="answer"><h1 id="answerline">0</h1></div>
+        </div>
+        <div id="numbers">
+            <div class="rows">
+                <button class="function">AC</button>
+                <button class="function">%</button>
+                <button class="function">back</button>
+                <button class="function">/</button>
+            </div>
+            <div class="rows">
+                <button class="function">7</button>
+                <button class="function">8</button>
+                <button class="function">9</button>
+                <button class="function">*</button>
+            </div>
+            <div class="rows">
+                <button class="function">4</button>
+                <button class="function">5</button>
+                <button class="function">6</button>
+                <button class="function">-</button>
+            </div>
+            <div class="rows">
+                <button class="function">1</button>
+                <button class="function">2</button>
+                <button class="function">3</button>
+                <button class="function">+</button>
+            </div>
+            <div class="rows">
+                <button class="function">00</button>
+                <button class="function">0</button>
+                <button class="function">.</button>
+                <button class="function">=</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        let string = "";
+        let buttons = document.querySelectorAll('.function');
+
+        function updateFontSize() {
+                if (string.length > 25) {
+                    document.querySelector("#userenterline").style.fontSize = "30px";
+                    document.querySelector("#answerline").style.fontSize = "30px";
+                }
+                else if (string.length > 15) {
+                    document.querySelector("#userenterline").style.fontSize = "40px";
+                    document.querySelector("#answerline").style.fontSize = "40px";
+                }
+                else {
+                    document.querySelector("#userenterline").style.fontSize = "60px";
+                    document.querySelector("#answerline").style.fontSize = "60px";
+                }
+                }
+       
+        Array.from(buttons).forEach((button)=>{
+            button.addEventListener('click',(e)=>{
+                let clickedButton = e.target.innerHTML;
+                let lastCharacter = string[string.length - 1];
+                console.log(e.target);
+                if(e.target.innerHTML == '='){
+                    string = eval(string).toString();
+                    document.querySelector('#userenterline').innerText = string;
+                    updateFontSize();
+                }
+                else if(
+                    "+-*/".includes(lastCharacter) &&
+                    "+-*/".includes(clickedButton)
+                ){
+                    return;
+                }
+                else if(e.target.innerHTML == 'AC'){
+                    string = "";
+                    document.querySelector('#userenterline').innerText = string;   
+                    document.querySelector('#answerline').innerText = string;
+                    updateFontSize(); 
+                }
+                else if(e.target.innerHTML == 'back'){
+                    string = string.slice(0, -1);
+                    document.querySelector('#answerline').innerText = string;
+                    updateFontSize();
+                }
+                else{
+                string = string + e.target.innerHTML;
+                document.querySelector('#answerline').innerText = string;
+                updateFontSize();
+                }
+                
+            })
+        });
+    </script>
+</body>
+</html>
